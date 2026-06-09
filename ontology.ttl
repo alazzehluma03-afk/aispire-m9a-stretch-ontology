@@ -1,0 +1,76 @@
+@prefix : <http://example.org/conflict#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ==========================================
+# 1. CLASS DEFINITIONS
+# ==========================================
+:MilitaryActor rdf:type rdfs:Class ;
+    rdfs:label "Military Actor" .
+
+:WeaponSystem rdf:type rdfs:Class ;
+    rdfs:label "Weapon System" .
+
+:MissileSystem rdf:type rdfs:Class ;
+    rdfs:subClassOf :WeaponSystem ;
+    rdfs:label "Missile System" .
+
+:MilitaryOperation rdf:type rdfs:Class ;
+    rdfs:label "Military Operation" .
+
+# ==========================================
+# 2. PROPERTY DEFINITIONS
+# ==========================================
+:involvedIn rdf:type rdf:Property ;
+    rdfs:domain :MilitaryActor ;
+    rdfs:range :MilitaryOperation .
+
+:deployedBy rdf:type rdf:Property ;
+    rdfs:domain :WeaponSystem ;
+    rdfs:range :MilitaryActor .
+
+:hasFlightRangeKM rdf:type rdf:Property ;
+    rdfs:domain :MissileSystem ;
+    rdfs:range xsd:integer .
+
+# ==========================================
+# 3. INSTANCES
+# ==========================================
+:Russia rdf:type :MilitaryActor ;
+    rdfs:label "Russian Federation" .
+
+:Ukraine rdf:type :MilitaryActor ;
+    rdfs:label "Ukraine" .
+
+:KyivOffensive rdf:type :MilitaryOperation ;
+    rdfs:label "Battle of Kyiv" .
+
+:KurskIncursion rdf:type :MilitaryOperation ;
+    rdfs:label "Kursk Region Incursion" .
+
+:IskanderM rdf:type :MissileSystem ;
+    skos:prefLabel "Iskander-M" ;
+    skos:altLabel "SS-26 Stone" ;
+    :deployedBy :Russia ;
+    :hasFlightRangeKM 500 .
+
+:StormShadow rdf:type :MissileSystem ;
+    skos:prefLabel "Storm Shadow" ;
+    skos:altLabel "SCALP-EG" ;
+    :deployedBy :Ukraine ;
+    :hasFlightRangeKM 250 .
+
+:Himars rdf:type :WeaponSystem ;
+    skos:prefLabel "M142 HIMARS" ;
+    skos:altLabel "High Mobility Artillery Rocket System" ;
+    :deployedBy :Ukraine .
+
+# ==========================================
+# 4. RELATIONSHIPS
+# ==========================================
+:Russia :involvedIn :KyivOffensive .
+:Ukraine :involvedIn :KyivOffensive .
+:Russia :involvedIn :KurskIncursion .
+:Ukraine :involvedIn :KurskIncursion .
